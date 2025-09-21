@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+</head>
+
+<body>
+    <canvas id="canvas" width="500" height="300"></canvas>
+    <button onclick="load()">Load</button>
+    <button onclick="render()">Render</button>
+    <button onclick="rotate()">Rotate</button>
+</body>
+
+<script>
+    let canvas = document.querySelector("#canvas");
+    let ctx = canvas.getContext("2d");
+    ctx.fillStyle = "rgb(0, 0, 100)";
+
+    let pos = { "x": 100, "y": 100 };
+    let cube = [];
+
+    function clear() {
+        ctx.fillStyle = "rgb(250, 250, 250)";
+        ctx.fillRect(0, 0, 500, 300);
+    }
+
+    function rotate() {
+        let a = 0.2;
+        let x = 0;
+        let y = 0;
+        for (let i = 0; i < cube.length; ++i) {
+            x = cube[i].x;
+            y = cube[i].y;
+            cube[i] = {
+                "x": (x * Math.cos(a)) - (y * Math.sin(a)),
+                "y": (x * Math.sin(a)) + (y * Math.cos(a))
+            }
+        }
+        render();
+    }
+
+    function load() {
+        for (let x = -50; x < 50; ++x) {
+            for (let y = -50; y < 50; ++y) {
+                cube[cube.length] = { "x": x, "y": y };
+            }
+        }
+    }
+
+    function render() {
+        clear();
+        ctx.fillStyle = "rgb(0, 250, 250)";
+        for (let i = 0; i < cube.length; ++i) {
+            ctx.fillRect(cube[i].x + pos.x, cube[i].y + pos.y, 1, 1);
+        }
+    }
+</script>
+
+</html>
